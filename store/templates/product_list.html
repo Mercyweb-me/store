@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <nav class="bg-blue-800 text-white py-4 shadow">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold">My Store</h1>
+            <ul class="flex space-x-4">
+                <li><a href="#" class="hover:underline">Home</a></li>
+                <li><a href="#" class="hover:underline">Products</a></li>
+                <li><a href="#" class="hover:underline">Categories</a></li>
+                <li><a href="#" class="hover:underline">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8">
+        <h2 class="text-3xl font-semibold mb-6 text-center">Our Products</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            {% for product in products %}
+            <div class="bg-white rounded-lg shadow p-4 hover:shadow-lg transition-shadow duration-300">
+                <img src="{{ product.images.first.image.url }}" alt="{{ product.name }}" class="w-full h-48 object-cover rounded mb-4">
+                <h3 class="text-xl font-semibold mb-2">{{ product.name }}</h3>
+                <p class="text-gray-600 mb-4">{{ product.description|truncatewords:15 }}</p>
+                <div class="text-lg font-bold text-blue-600">₦{{ product.price }}</div>
+                <a href="{% url 'store:product_detail' product.id %}" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 text-sm">
+                    Read More
+                </a>
+            </div>
+            {% empty %}
+            <p class="col-span-4 text-center text-gray-500">No Products available yet.</p>
+            {% endfor %}
+        </div>
+    </main>
+
+    <footer class="bg-blue-600 text-white py-4 text-center mt-10">
+        <p>&copy; 2025 My Store. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
